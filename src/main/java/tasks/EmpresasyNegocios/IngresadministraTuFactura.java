@@ -73,7 +73,7 @@ public class IngresadministraTuFactura implements Task {
 
         actor.attemptsTo(
                 ValidarTextoQueContengaX.elTextoContiene("Administra tu factura"),
-                ValidarTextoQueContengaX.elTextoContiene("6224489807"),
+                ValidarTextoQueContengaX.elTextoContiene("8.22448980"),
                 ValidarTextoQueContengaX.elTextoContiene("Cuenta Maestra"),
                 ValidarTextoQueContengaX.elTextoContiene("Fecha de pago oportuno"),
                 ValidarTextoQueContengaX.elTextoContiene("Total a pagar")
