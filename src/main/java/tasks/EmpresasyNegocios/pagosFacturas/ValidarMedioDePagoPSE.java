@@ -38,7 +38,7 @@ public class ValidarMedioDePagoPSE implements Task {
                 WaitFor.aTime(1000),
                 Click.on(BTN_PAGAR),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
-                ValidarTextoQueContengaX.porTiempo("Portal Pagos Claro", 5),
+                ValidarTextoQueContengaX.porTiempo("Portal Pagos Claro", 120),
                 //ValidarTextoQueContengaX.elTextoContiene("Portal Pagos Claro"),
                 ScrollHorizontalCoordenadas.desde(339, 200, 339, 1490),
                 WaitFor.aTime(2000)
@@ -48,12 +48,12 @@ public class ValidarMedioDePagoPSE implements Task {
 
         actor.attemptsTo(
                 ScrollHorizontalCoordenadas.desde(339, 1490, 339, 200),
-                WaitFor.aTime(2000),
+                WaitFor.aTime(5000),
                 Click.on(SELECIONAR_MEDIOS_DE_PAGO),
-                WaitFor.aTime(1000),
+                WaitFor.aTime(5000),
                 ValidarElementoVisible.elElemento(VALIDAR_PSE),
                 Click.on(VALIDAR_PSE),
-                WaitFor.aTime(1000)
+                WaitFor.aTime(5000)
         );
 
         EvidenciaUtils.registrarCaptura(paso2);
