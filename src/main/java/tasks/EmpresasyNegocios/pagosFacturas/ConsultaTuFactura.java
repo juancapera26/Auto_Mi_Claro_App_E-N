@@ -63,7 +63,8 @@ public class ConsultaTuFactura implements Task {
                 ClickElementByText.clickElementByText("Análisis gráfico"),
                 WaitFor.aTime(5000),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
-                WaitForResponse.withText("Número de Documento:")
+                WaitForResponse.withText("Número de Documento:"),
+                WaitFor.aTime(10000)
         );
         EvidenciaUtils.registrarCaptura(paso3);
 
@@ -80,12 +81,12 @@ public class ConsultaTuFactura implements Task {
         // PASO 5
         actor.attemptsTo(
                 WaitForResponse.withText("Documento/NIT"),
+                WaitUntil.the(BTN_SOLUCIONES_FIJAS, isVisible()).forNoMoreThan(15).seconds(),
                 ClickForzado.sobre(BTN_SOLUCIONES_FIJAS),
                 WaitFor.aTime(2000),
                 ValidarTextoQueContengaX.elTextoContiene("Nro. cuenta:")
         );
         EvidenciaUtils.registrarCaptura(paso5);
-
         // PASO 6
         actor.attemptsTo(
                 ClickForzado.sobre(BTN_SOLUCIONES_FIJAS), // Cierra la tarjeta anterior

@@ -8,15 +8,13 @@ import utils.TestDataProvider;
 
 public class PagosYConsultasPage {
   public static final Target BTN_SOLUCIONES_FIJAS = Target.the("Tarjeta Soluciones Fijas")
-          .located(By.xpath("//*[contains(@text, 'Soluciones Fijas') or contains(@content-desc, 'Soluciones Fijas')]"));
+          .located(By.xpath("(//android.view.View[@resource-id='rz-accordiontab-0'])[1]"));
 
   public static final Target BTN_SOLUCIONES_MOVILES = Target.the("Tarjeta Soluciones Móviles")
-          .located(By.xpath("//*[contains(@text, 'Móviles') or contains(@content-desc, 'Móviles')]"));
+          .located(By.xpath("(//android.view.View[@resource-id='rz-accordiontab-0'])[2]"));
 
   public static final Target BTN_ORDENES_COMPRA = Target.the("Tarjeta Órdenes de Compra")
-          .located(By.xpath("//*[contains(@text, 'Órdenes') or contains(@content-desc, 'Órdenes')]"));
-
-   public static final Target BTN_INSCRIBIR_TARJETA2 =
+          .located(By.xpath("(//android.view.View[@resource-id='rz-accordiontab-0'])[3]"));public static final Target BTN_INSCRIBIR_TARJETA2 =
           Target.the("Boton para inscribir tarjeta")
                   .located(By.xpath("//android.widget.Button[@resource-id=\"RegistraTarjeta\"]"));
 

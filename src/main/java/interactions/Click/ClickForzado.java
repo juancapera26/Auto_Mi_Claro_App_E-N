@@ -17,12 +17,9 @@ public class ClickForzado implements Interaction {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        // Obliga al driver a esperar hasta que el elemento esté presente
-        // antes de intentar resolverlo, evitando el NoSuchElementException
-        target.resolveFor(actor).waitUntilPresent();
-
-        // Extrae el elemento nativo puro de Selenium/Appium
-        WebElement elemento = target.resolveFor(actor).getWrappedElement();
+        WebElement elemento = target.resolveFor(actor)
+                .waitUntilVisible()
+                .getWrappedElement();
         elemento.click();
     }
 
