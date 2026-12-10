@@ -32,7 +32,7 @@ public class PagosOtrasCuentas implements Task {
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
                 ValidarTextoQueContengaX.elTextoContiene("Pagos a otras cuentas"),
-                ClickTextoQueContengaX.elTextoContiene("Pagos a otra cuentas"),
+                ClickTextoQueContengaX.elTextoContiene("Pagos a otras cuentas"),
                 WaitFor.aTime(5000),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
                 WaitForResponse.withText("Pagos en linea")
