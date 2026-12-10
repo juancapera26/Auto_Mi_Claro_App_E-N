@@ -94,7 +94,7 @@ public class IngresaRoaminginternacional implements Task {
         EvidenciaUtils.registrarCaptura(paso3);
         if (!isVisibleFast(actor, INFO_ROAMING)) {
             actor.attemptsTo(
-                    ValidarTextoQueContengaX.elTextoContiene("Pass AmericaEYN"),
+                    ValidarTextoQueContengaX.elTextoContiene("1024 MB y 20Min"),
                     ClickTextoQueContengaX.elTextoContiene("Detalles del Paquete")
             );
             EvidenciaUtils.registrarCaptura(paso4);
@@ -106,7 +106,7 @@ public class IngresaRoaminginternacional implements Task {
             );
             actor.attemptsTo(
                     ClickEnCoordenadas.en(385, 988),
-                    ValidarTextoQueContengaX.elTextoContiene("Pass AmericaEYN"),
+                    ValidarTextoQueContengaX.elTextoContiene("2048 MB y 30Min"),
                     ClickTextoQueContengaX.elTextoContiene("Detalles del Paquete")
 
             );
@@ -121,6 +121,7 @@ public class IngresaRoaminginternacional implements Task {
             actor.attemptsTo(
                     ClickEnCoordenadas.en(450, 988),
                     WaitFor.aTime(2000),
+                    ValidarTextoQueContengaX.elTextoContiene("Pass AmericaEYN"),
                     ClickTextoQueContengaX.elTextoContiene("Detalles del Paquete")
 
             );
