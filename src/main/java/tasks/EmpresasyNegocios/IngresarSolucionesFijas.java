@@ -28,7 +28,7 @@ public class IngresarSolucionesFijas implements Task {
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
                 Scroll.scrollUnaVista(),
-                ScrollHastaTexto.conTexto("Soluciones fibra óptica")
+                ScrollHastaTexto.conTexto("Explora nuestros servicios")
         );
 
         EvidenciaUtils.registrarCaptura(paso1);

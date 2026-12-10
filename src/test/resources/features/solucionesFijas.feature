@@ -51,23 +51,9 @@ Característica: ingresar al módulo Soluciones fijas
     Y ingresar a certificado IPs
 
   @SF007
-  Escenario: Ingresar a  Visitas y Traslados
+  Escenario: Ingresar a administrar factura HFC
     Dado que el usuario ingrese a super app
     Cuando el usuario realiza el ingreso
     Entonces verifica version de la super app
     Y ingresar a soluciones fijas
     Y ingresar a administrar factura HFC
-
-  @SF008
-  Escenario: Ingresar a  Visitas y Traslados
-    Dado que el usuario ingrese a super app
-    Cuando el usuario realiza el ingreso
-    Entonces verifica version de la super app
-    Y ingresar a soluciones fijas
-
-  @SF009
-  Escenario: Ingresar a  Visitas y Traslados
-    Dado que el usuario ingrese a super app
-    Cuando el usuario realiza el ingreso
-    Entonces verifica version de la super app
-    Y ingresar a soluciones fijas

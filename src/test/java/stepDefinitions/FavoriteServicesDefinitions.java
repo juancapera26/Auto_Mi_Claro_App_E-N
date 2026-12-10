@@ -77,6 +77,12 @@ public class FavoriteServicesDefinitions {
             IngresarOtrasFucionalidades.ingresarOtrasFucionalidades()
     );
   }
+  @Then("^ingresar a Chat Empresarial\n$")
+  public void IngresarChatEmpresarial() {
+    theActorInTheSpotlight().attemptsTo(
+            IngresarChatEmpresarial.ingresarChatEmpresarial()
+    );
+  }
 
   @And("^ingresar a soluciones moviles$")
   public void IngresarSolucionesMoviles() {
