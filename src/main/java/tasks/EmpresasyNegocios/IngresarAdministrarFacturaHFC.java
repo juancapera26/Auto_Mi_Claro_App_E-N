@@ -26,12 +26,12 @@ import static utils.Constants.*;
 
 public class IngresarAdministrarFacturaHFC implements Task {
     private final User user = TestDataProvider.getRealUser();
-    private static final String paso1 = "";
-    private static final String paso2 = "";
-    private static final String paso3 = "";
-    private static final String paso4 = "";
-    private static final String paso5 = "";
-    private static final String paso6 = "";
+    private static final String paso1 = "Ingresar a Administrar factura HFC";
+    private static final String paso2 = "Validar MiniPrograma";
+    private static final String paso3 = "Seleccionar cuenta para gestionar";
+    private static final String paso4 = "Validar portal de pagos";
+    private static final String paso5 = "Validacion de Factura digital";
+    private static final String paso6 = "Valida descarga tu factura";
     private static final String paso7 = "";
 
     @Override
@@ -57,7 +57,7 @@ public class IngresarAdministrarFacturaHFC implements Task {
 
         actor.attemptsTo(
                 ValidarTextoQueContengaX.elTextoContiene("Tus cuentas"),
-                ClickTextoQueContengaX.elTextoContiene("No. 56220783"),
+                ClickTextoQueContengaX.elTextoContiene("No. 62838346"),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
                 ValidarTextoQueContengaX.porTiempo("Administra tu factura", 3)
         );
