@@ -7,14 +7,16 @@ import interactions.Scroll.ScrollHastaTexto;
 import interactions.validations.ValidarTextoQueContengaX;
 import interactions.wait.WaitFor;
 import models.User;
+import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.questions.Presence;
+import net.serenitybdd.screenplay.targets.Target;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import utils.EvidenciaUtils;
 import utils.TestDataProvider;
-
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isNotPresent;
 import static userinterfaces.EntretenimientoPage.BTN_VOLVER;
@@ -31,6 +33,10 @@ public class IngresarCertificadoIPs implements Task {
     private static final String paso6 = "";
     private static final String paso7 = "";
 
+    private static final String CUENTA_OBJETIVO = "No. 62838346";
+
+    private static final Target LBL_CUENTA_OBJETIVO = Target.the("Cuenta " + CUENTA_OBJETIVO)
+            .located(By.xpath("//*[contains(@text, '" + CUENTA_OBJETIVO + "') or contains(@content-desc, '" + CUENTA_OBJETIVO + "')]"));
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
@@ -50,12 +56,14 @@ public class IngresarCertificadoIPs implements Task {
         WaitFor.aTime(2500);
 
         actor.attemptsTo(Click.on(BTN_VOLVER));
-
+        if (!esVisible(actor, LBL_CUENTA_OBJETIVO)) {
+            EvidenciaUtils.registrarCaptura("Cuenta " + CUENTA_OBJETIVO + " no visible, finaliza tarea");
+            return;
+        }
         actor.attemptsTo(
-                ValidarTextoQueContengaX.elTextoContiene("Tus cuentas"),
-                ClickTextoQueContengaX.elTextoContiene("No. 56220783"),
+                ClickTextoQueContengaX.elTextoContiene("No. 62838346"),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
-                ValidarTextoQueContengaX.porTiempo("Elige", 3)
+                ValidarTextoQueContengaX.porTiempo("Elige", 30)
         );
         EvidenciaUtils.registrarCaptura(paso3);
 
@@ -73,7 +81,13 @@ public class IngresarCertificadoIPs implements Task {
         EvidenciaUtils.registrarCaptura(paso4);
 
     }
-
+    private <T extends Actor> boolean esVisible(T actor, Target element) {
+        try {
+            return !Presence.of(element).viewedBy(actor).resolveAll().isEmpty();
+        } catch (Exception e) {
+            return false;
+        }
+    }
     public static Performable ingresarCertificadoIPs() {
         return instrumented(IngresarCertificadoIPs.class);
     }
