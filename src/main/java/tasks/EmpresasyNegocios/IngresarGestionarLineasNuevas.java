@@ -112,7 +112,7 @@ public class IngresarGestionarLineasNuevas implements Task {
         );
         EvidenciaUtils.registrarCaptura(paso8);
         actor.attemptsTo(
-                ClickTextoQueContengaX.elTextoContiene("10/9/2026"),
+                ClickTextoQueContengaX.elTextoContiene("02/12/2026"),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
                 ValidarTextoQueContengaX.porTiempo("Solicitud", 5)
         );
