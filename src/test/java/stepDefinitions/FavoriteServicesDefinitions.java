@@ -8,6 +8,8 @@ import cucumber.api.java.en.Then;
 import interactions.Click.ClickTextoQueContengaX;
 import interactions.Scroll.Scroll;
 import interactions.Scroll.ScrollHastaTexto;
+import interactions.Scroll.ScrollHorizontal;
+import interactions.Scroll.ScrollHorizontalCoordenadas;
 import models.User;
 import tasks.EmpresasyNegocios.*;
 
@@ -25,6 +27,7 @@ public class FavoriteServicesDefinitions {
     final String paso = "El usuario hace scroll hasta el menú Empresas y negocios";
     theActorInTheSpotlight()
             .attemptsTo(
+                    ScrollHorizontalCoordenadas.desde(650,620,70,620),
                     ClickTextoQueContengaX.elTextoContiene(VER_MAS),
                     ScrollHastaTexto.conTexto(EMPRESAS_Y_NEGOCIOS)
                    // Scroll.scrollUnaVista()
