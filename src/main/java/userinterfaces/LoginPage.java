@@ -173,4 +173,6 @@ public class LoginPage {
   public static final Target LBL_ZONA_INVITADOS_INICIO = Target.the("Modal Estás entrando a otra zona")
           .located(By.xpath("//*[contains(@text, 'Estás entrando a otra zona') or contains(@content-desc, 'Estás entrando a otra zona')]"));
 
+  public static final Target LBL_CLARO_EMPRESAS_INICIO = Target.the("Pantalla inicio Claro Empresas")
+          .located(By.xpath("//*[contains(@text, 'Gestiona tus servicios') or contains(@content-desc, 'Gestiona tus servicios')]"));
 }

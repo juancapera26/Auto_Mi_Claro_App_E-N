@@ -55,7 +55,7 @@ public class IngresoSuperApp implements Task {
     if (isVisible(actor, LBL_TUS_SERVICIOS_FAVORITOS)) {
       String encabezado = LBL_TUS_SERVICIOS_FAVORITOS.resolveFor(actor).getText();
 
-      if (encabezado.contains("Tus favoritos Empresas")) {
+      if (encabezado.contains("Tus servicios favoritos")) {
         // Ya logueado, solo capturas
         EvidenciaUtils.registrarCaptura("Usuario ya tiene sesión iniciada");
         return;
@@ -71,7 +71,7 @@ public class IngresoSuperApp implements Task {
       EvidenciaUtils.registrarCaptura("Ruta: sesión cerrada por seguridad detectada");
       clickAceptarSesion(actor);
       WaitFor.aTime(15000);
-      ValidarTextoQueContengaX.porTiempo(INICIAR_SESION,120);
+      ValidarTextoQueContengaX.porTiempo(INICIAR_SESION, 120);
       if (!repararSiInicioAtascado(actor)) {
         loginViaIniciar(actor);
       }
@@ -79,6 +79,16 @@ public class IngresoSuperApp implements Task {
     } else if (isVisible(actor, LBL_INICIAR_SESION)) {
       EvidenciaUtils.registrarCaptura("Ruta: botón iniciar sesión visible");
       actor.attemptsTo(Click.on(LBL_INICIAR_SESION));
+      if (!repararSiInicioAtascado(actor)) {
+        loginViaIniciar(actor);
+      }
+
+    } else if (isVisible(actor, LBL_CLARO_EMPRESAS_INICIO)) {
+      EvidenciaUtils.registrarCaptura("Ruta: inicia en pantalla Claro Empresas");
+      actor.attemptsTo(
+              clickElementByText("Iniciar sesión"),
+              WaitFor.aTime(3000)
+      );
       if (!repararSiInicioAtascado(actor)) {
         loginViaIniciar(actor);
       }
