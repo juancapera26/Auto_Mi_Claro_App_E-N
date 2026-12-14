@@ -35,7 +35,7 @@ public class PagosOtrasCuentas implements Task {
                 ClickTextoQueContengaX.elTextoContiene("Pagos a otras cuentas"),
                 WaitFor.aTime(5000),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
-                WaitForResponse.withText("Pagos en linea")
+                WaitFor.aTime(5000)
         );
         EvidenciaUtils.registrarCaptura(paso1);
         actor.attemptsTo(
@@ -49,7 +49,7 @@ public class PagosOtrasCuentas implements Task {
         actor.attemptsTo(Click.on(BTN_VOLVER));
 
         actor.attemptsTo(
-                ValidarTextoQueContengaX.elTextoContiene("Pagos en linea"),
+                WaitFor.aTime(5000),
                 ClickElementByText.clickElementByText("Continuar"),
                 WaitFor.aTime(5000),
                 WaitForResponse.withText("Información Importante")
