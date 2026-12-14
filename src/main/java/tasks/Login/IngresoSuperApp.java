@@ -114,7 +114,7 @@ public class IngresoSuperApp implements Task {
    //CUando inicia sesion ya no esta disponible la opcion de "Mundo Claro"
     // actor.attemptsTo(clickElementByText(MUNDO_CLARO),WaitFor.aTime(5000));
   // 3. Validación final de que el login fue exitoso
-    actor.attemptsTo(ValidarTextoQueContengaX.porTiempo(TUS_SERVICIOS_FAVORITOS,4));
+    actor.attemptsTo(ValidarTextoQueContengaX.porTiempo(TUS_FAVORITOS_EMPRESAS,4));
     EvidenciaUtils.registrarCaptura(paso);
   }
 
@@ -211,7 +211,7 @@ public class IngresoSuperApp implements Task {
           Enter.theValue(user.getPassword()).into(TXT_PASSWORD),
           clickElementByText(CONTINUAR),
           WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()).forNoMoreThan(150).seconds(),
-              WaitForResponse.withText(TUS_SERVICIOS_FAVORITOS)
+              WaitForResponse.withText(TUS_FAVORITOS_EMPRESAS)
       );
 
     } else {
@@ -261,7 +261,7 @@ public class IngresoSuperApp implements Task {
             Enter.theValue(user.getPassword()).into(TXT_PASSWORD),
             clickElementByText(CONTINUAR),
             WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()).forNoMoreThan(150).seconds(),
-            WaitForResponse.withText(TUS_SERVICIOS_FAVORITOS)
+            WaitForResponse.withText(TUS_FAVORITOS_EMPRESAS)
     );
   }
 
@@ -285,8 +285,8 @@ public class IngresoSuperApp implements Task {
     // actor.attemptsTo(clickElementByText(MUNDO_CLARO),WaitFor.aTime(2000));
 
     // Validación final del login exitoso
-    actor.attemptsTo(ValidarTextoQueContengaX.porTiempo(TUS_SERVICIOS_FAVORITOS,3),
-            WaitForResponse.withText(TUS_SERVICIOS_FAVORITOS));
+    actor.attemptsTo(ValidarTextoQueContengaX.porTiempo(TUS_FAVORITOS_EMPRESAS,3),
+            WaitForResponse.withText(TUS_FAVORITOS_EMPRESAS));
   }
 
   private <T extends Actor> void maybeAceptarTerminos(T actor) {
