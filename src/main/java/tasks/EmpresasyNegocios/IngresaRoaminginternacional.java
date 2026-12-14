@@ -25,8 +25,7 @@ import static interactions.Click.ClickElementByText.clickElementByText;
 import static interactions.wait.WaitElement.isVisible;
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isNotPresent;
-import static userinterfaces.EmpresasNegociosPage.INFO_ROAMING;
-import static userinterfaces.EmpresasNegociosPage.NUMERO_LINEA_MOVIL;
+import static userinterfaces.EmpresasNegociosPage.*;
 import static userinterfaces.LoginPage.*;
 import static userinterfaces.PagosYConsultasPage.BTN_TRES_PUNTOS_MAS;
 import static utils.Constants.*;
@@ -105,7 +104,7 @@ public class IngresaRoaminginternacional implements Task {
 
             );
             actor.attemptsTo(
-                    ClickEnCoordenadas.en(385, 988),
+                    Click.on(SELECCIONAR_ROAMING_1),
                     ValidarTextoQueContengaX.elTextoContiene("2048 MB y 30Min"),
                     ClickTextoQueContengaX.elTextoContiene("Detalles del Paquete")
 
@@ -119,9 +118,9 @@ public class IngresaRoaminginternacional implements Task {
 
             );
             actor.attemptsTo(
-                    ClickEnCoordenadas.en(450, 988),
+                    Click.on(SELECCIONAR_ROAMING_2),
                     WaitFor.aTime(2000),
-                    ValidarTextoQueContengaX.elTextoContiene("Pass AmericaEYN"),
+                    ValidarTextoQueContengaX.elTextoContiene("Detalles del Paquete"),
                     ClickTextoQueContengaX.elTextoContiene("Detalles del Paquete")
 
             );

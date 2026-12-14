@@ -129,10 +129,17 @@ public static final Target ESCRIBIR_NUMERO_PSE =
             Target.the("Textbox correo electrónico PSE")
                     .located(MobileBy.AndroidUIAutomator(
                             "//android.widget.Button[@text=\"Continuar\"]"));
+    public static final Target SELECCIONAR_ROAMING_1=
+            Target.the("Seleccionar segundo paquete roaming")
+                    .located(By.xpath("//android.view.View[@resource-id=\"__react-content\"]/android.widget.Button[2]"));
+    public static final Target SELECCIONAR_ROAMING_2=
+            Target.the("Seleccionar tercer paquete roaming")
+                    .located(By.xpath("//android.view.View[@resource-id=\"__react-content\"]/android.widget.Button[3]"));
 
 /*public static final Target BOTON_CONTINUAR_ESIM =
         Target.the("Boton continuar eSIM")
                 .located(By.xpath("//android.widget.Button[@text=\"Continuar\"]"));
+
 
 
 */
