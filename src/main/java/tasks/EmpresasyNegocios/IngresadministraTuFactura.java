@@ -44,7 +44,7 @@ public class IngresadministraTuFactura implements Task {
     public <T extends Actor> void performAs(T actor) {
 
         actor.attemptsTo(
-                Click.on(ADMINISTRA_TU_FACTURA),
+                ClickTextoQueContengaX.elTextoContiene("Administra tu factura"),
                 WaitFor.aTime(5000),
                 WaitUntil.the(LOADING_ESPERA_UN_MOMENTO, isNotPresent()),
                 WaitForResponse.withText("Administra tu factura")
