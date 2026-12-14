@@ -11,12 +11,14 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Performable;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.actions.ClickOnTarget;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import utils.EvidenciaUtils;
 import utils.TestDataProvider;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isNotPresent;
+import static userinterfaces.EntretenimientoPage.BTN_AGREGAR_TARJETA;
 import static userinterfaces.EntretenimientoPage.BTN_VOLVER;
 import static userinterfaces.LoginPage.LOADING_ESPERA_UN_MOMENTO;
 
@@ -48,8 +50,8 @@ public class TarjetasRegistradas implements Task {
         actor.attemptsTo(Click.on(BTN_VOLVER));
 
         actor.attemptsTo(
-                ValidarTextoQueContengaX.elTextoContiene("Mis Tarjetas Registradas"),
-                ClickElementByText.clickElementByText("Registrar una nueva tarjeta"),
+                ValidarTextoQueContengaX.elTextoContiene("Visa"),
+                Click.on(BTN_AGREGAR_TARJETA),
                 WaitFor.aTime(5000),
                 WaitForResponse.withText("Registrar nueva tarjeta")
                 );

@@ -65,6 +65,10 @@ public class EntretenimientoPage {
       Target.the("Segundo botón 'Elegir plan'")
           .located(By.xpath("//android.widget.Button[@text=\"Elegir plan\"]"));
 
+  public static final Target BTN_AGREGAR_TARJETA =
+          Target.the("Boton agregar tarjetas")
+                  .located(By.xpath("//android.view.View[@content-desc=\"phrame\"]"));
+
   // Sección Hecho para ti
   public static final Target LBL_HECHO_PARA_TI =
       Target.the("Título Hecho para ti").located(By.xpath("//*[@text='Hecho para ti']"));
