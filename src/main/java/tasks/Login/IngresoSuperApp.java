@@ -55,7 +55,7 @@ public class IngresoSuperApp implements Task {
     if (isVisible(actor, LBL_TUS_SERVICIOS_FAVORITOS)) {
       String encabezado = LBL_TUS_SERVICIOS_FAVORITOS.resolveFor(actor).getText();
 
-      if (encabezado.contains("Tus servicios favoritos")) {
+      if (encabezado.contains("Tus favoritos Empresas")) {
         // Ya logueado, solo capturas
         EvidenciaUtils.registrarCaptura("Usuario ya tiene sesión iniciada");
         return;
