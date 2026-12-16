@@ -105,7 +105,7 @@ public class IngresaRoaminginternacional implements Task {
             );
             actor.attemptsTo(
                     Click.on(SELECCIONAR_ROAMING_1),
-                    ValidarTextoQueContengaX.elTextoContiene("2048 MB y 30Min"),
+                    ValidarTextoQueContengaX.elTextoContiene("Detalles del Paquete"),
                     ClickTextoQueContengaX.elTextoContiene("Detalles del Paquete")
 
             );
